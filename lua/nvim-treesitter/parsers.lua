@@ -1460,8 +1460,9 @@ return {
   powershell = {
     filetype = 'ps1',
     install_info = {
-      revision = 'v0.26.6',
-      url = 'https://github.com/airbus-cert/tree-sitter-powershell',
+      generate = true,
+      revision = '9b75593875073179608017a848cf1cecbdfc7159',
+      url = 'https://github.com/sharpchen/tree-sitter-powershell',
     },
     tier = 1,
   },

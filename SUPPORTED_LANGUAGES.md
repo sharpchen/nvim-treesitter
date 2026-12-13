@@ -209,7 +209,7 @@ jsx (queries only)[^jsx] | unstable | `HFIJ `
 [pod](https://github.com/tree-sitter-perl/tree-sitter-pod) | unstable | `H    `
 [poe_filter](https://github.com/tree-sitter-grammars/tree-sitter-poe-filter)[^poe_filter] | unstable | `HFIJ `
 [pony](https://github.com/tree-sitter-grammars/tree-sitter-pony) | unstable | `HFIJL`
-[powershell](https://github.com/airbus-cert/tree-sitter-powershell) | unstable | `HFIJL`
+[powershell](https://github.com/sharpchen/tree-sitter-powershell) | unstable | `HF JL`
 [printf](https://github.com/tree-sitter-grammars/tree-sitter-printf) | unstable | `H    `
 [prisma](https://github.com/victorhqc/tree-sitter-prisma) | unstable | `HF J `
 [promql](https://github.com/MichaHoffmann/tree-sitter-promql) | unstable | `H  J `

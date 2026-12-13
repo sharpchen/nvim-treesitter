@@ -1,15 +1,258 @@
-; Punctuation
-;------------
 [
-  "("
-  ")"
+  "begin"
+  "process"
+  "end"
+  "clean"
+  "dynamicparam"
+  ;
+  "default"
+  ;
+  "class"
+  "enum"
+  "hidden"
+  "static"
+  "base"
+  ;
+  "data"
+  ;
+  "trap"
+  ;
+  "function"
+  "filter"
+  "param"
+  ;
+  "namespace"
+  "assembly"
+  "module"
+] @keyword
+
+"using" @keyword.import
+
+[
+  "while"
+  "do"
+  "until"
+  ;
+  "switch"
+  ;
+  "for"
+  ;
+  "foreach"
+  "in"
+  ;
+  "break"
+  "continue"
+] @keyword.repeat
+
+[
+  "return"
+  "exit"
+] @keyword.return
+
+[
+  "if"
+  "else"
+  "elseif"
+] @keyword.conditional
+
+[
+  "try"
+  "catch"
+  "finally"
+  "throw"
+] @keyword.exception
+
+[
+  (line_comment)
+  (block_comment)
+] @comment
+
+[
+  (expandable_string)
+  (expandable_here_string)
+  (verbatim_string)
+  (verbatim_here_string)
+] @string
+
+(integer_literal) @number
+
+(real_literal) @number.float
+
+(assembly_version) @number
+
+(type_argument_count_specifier) @number
+
+(assembly_attribute
+  name: (identifier) @property)
+
+(assembly_attribute
+  value: (identifier) @variable)
+
+(function_declaration
+  name: (generic_token) @function)
+
+(function_declaration
+  name: (concatenation
+    (generic_token) @function))
+
+(method_declaration
+  name: (identifier) @function)
+
+(constructor_declaration
+  name: (identifier) @function)
+
+(command
+  name: (command_name
+    (generic_token) @function))
+
+(command
+  name: (command_name
+    (concatenation
+      (generic_token) @function)))
+
+(attribute
+  name: (identifier) @type)
+
+(type_literal
+  (identifier) @type)
+
+(qualified_type_identifier) @type
+
+(type_argument_list
+  (identifier) @type)
+
+(base_type_list
+  [
+    (identifier)
+    (qualified_type_identifier)
+  ] @type)
+
+((type_literal
+  (identifier) @type.builtin)
+  (#vim-match? @type.builtin
+    "\\c^(byte|char|bigint|array|bool|type|adsi|adsisearcher|cimclass|cimconverter|ciminstance|cimtype|cultureinfo|datetime|decimal|double|float|guid|hashtable|int|int16|int32|int64|int128|ipaddress|long|mailaddress|ordered|object|powershell|psaliasproperty|pscredential|pscustomobject|pslistmodifier|psmoduleinfo|psobject|psnoteproperty|psprimitivedictionary|pspropertyexpression|psscriptmethod|psscriptproperty|psvariable|psvariableproperty|ref|regex|runspace|runspacefactory|sbyte|scriptblock|securestring|semver|short|single|string|switch|timespan|type|uint|uint16|uint32|uint64|ulong|uri|ushort|version|void|wmi|wmiclass|wmisearcher|xml)$"))
+
+((qualified_type_identifier) @type.builtin
+  (#vim-match? @type.builtin
+    "\\c^(byte|char|bigint|array|bool|type|adsi|adsisearcher|cimclass|cimconverter|ciminstance|cimtype|cultureinfo|datetime|decimal|double|float|guid|hashtable|int|int16|int32|int64|int128|ipaddress|long|mailaddress|ordered|object|powershell|psaliasproperty|pscredential|pscustomobject|pslistmodifier|psmoduleinfo|psobject|psnoteproperty|psprimitivedictionary|pspropertyexpression|psscriptmethod|psscriptproperty|psvariable|psvariableproperty|ref|regex|runspace|runspacefactory|sbyte|scriptblock|securestring|semver|short|single|string|switch|timespan|type|uint|uint16|uint32|uint64|ulong|uri|ushort|version|void|wmi|wmiclass|wmisearcher|xml)$"))
+
+((type_argument_list
+  (identifier) @type.builtin)
+  (#vim-match? @type.builtin
+    "\\c^(byte|char|bigint|array|bool|type|adsi|adsisearcher|cimclass|cimconverter|ciminstance|cimtype|cultureinfo|datetime|decimal|double|float|guid|hashtable|int|int16|int32|int64|int128|ipaddress|long|mailaddress|ordered|object|powershell|psaliasproperty|pscredential|pscustomobject|pslistmodifier|psmoduleinfo|psobject|psnoteproperty|psprimitivedictionary|pspropertyexpression|psscriptmethod|psscriptproperty|psvariable|psvariableproperty|ref|regex|runspace|runspacefactory|sbyte|scriptblock|securestring|semver|short|single|string|switch|timespan|type|uint|uint16|uint32|uint64|ulong|uri|ushort|version|void|wmi|wmiclass|wmisearcher|xml)$"))
+
+((array_type_identifier
+  element_type: (identifier) @type.builtin)
+  (#vim-match? @type.builtin
+    "\\c^(byte|char|bigint|array|bool|type|adsi|adsisearcher|cimclass|cimconverter|ciminstance|cimtype|cultureinfo|datetime|decimal|double|float|guid|hashtable|int|int16|int32|int64|int128|ipaddress|long|mailaddress|ordered|object|powershell|psaliasproperty|pscredential|pscustomobject|pslistmodifier|psmoduleinfo|psobject|psnoteproperty|psprimitivedictionary|pspropertyexpression|psscriptmethod|psscriptproperty|psvariable|psvariableproperty|ref|regex|runspace|runspacefactory|sbyte|scriptblock|securestring|semver|short|single|string|switch|timespan|type|uint|uint16|uint32|uint64|ulong|uri|ushort|version|void|wmi|wmiclass|wmisearcher|xml)$"))
+
+((base_type_list
+  (identifier) @type.builtin)
+  (#vim-match? @type.builtin
+    "\\c^(byte|char|bigint|array|bool|type|adsi|adsisearcher|cimclass|cimconverter|ciminstance|cimtype|cultureinfo|datetime|decimal|double|float|guid|hashtable|int|int16|int32|int64|int128|ipaddress|long|mailaddress|ordered|object|powershell|psaliasproperty|pscredential|pscustomobject|pslistmodifier|psmoduleinfo|psobject|psnoteproperty|psprimitivedictionary|pspropertyexpression|psscriptmethod|psscriptproperty|psvariable|psvariableproperty|ref|regex|runspace|runspacefactory|sbyte|scriptblock|securestring|semver|short|single|string|switch|timespan|type|uint|uint16|uint32|uint64|ulong|uri|ushort|version|void|wmi|wmiclass|wmisearcher|xml)$"))
+
+[
+  ";"
+  "."
+  ","
+  ":"
+  "::"
+] @punctuation.delimiter
+
+(binary_expression
+  operator: _ @operator)
+
+(prefix_unary_expression
+  operator: _ @operator)
+
+(postfix_unary_expression
+  operator: _ @operator)
+
+(command_parameter) @variable.parameter.builtin
+
+(command
+  argument: (generic_token) @string)
+
+(command
+  [
+    "&"
+    "."
+  ] @operator)
+
+(pipeline
+  "|" @operator)
+
+(background_expression
+  "&" @operator)
+
+(stream_redirection
+  ">&" @operator)
+
+(stream_redirection
+  ">&" @operator
+  destination: _ @number)
+
+(file_redirection
+  [
+    ">"
+    ">>"
+  ] @operator)
+
+(variable_redirection
+  [
+    ">"
+    ">>"
+  ] @operator)
+
+((invocation_expression
+  function: (member_access_expression
+    name: (identifier) @function))
+  (#set! priority 110))
+
+(assignment_expression
+  operator: _ @operator)
+
+"=" @operator
+
+(hashtable_entry
+  key: (identifier) @property)
+
+(attribute_argument
+  (identifier) @variable)
+
+(member_access_expression
+  name: (identifier) @property)
+
+(variable_name) @variable
+
+(variable_scope) @module
+
+(variable_namespace) @module
+
+(assembly_name) @module
+
+(nested_type_specifier
+  "+" @punctuation.delimiter)
+
+(conditional_expression
+  [
+    "?"
+    ":"
+  ] @keyword.conditional.ternary)
+
+(conditional_access_expression
+  "?" @keyword.conditional.ternary)
+
+[
   "["
   "]"
   "{"
   "}"
+  "("
+  ")"
 ] @punctuation.bracket
 
-(hash_literal_expression
+(hashtable_literal
   [
     "@{"
     "}"
@@ -21,308 +264,80 @@
     ")"
   ] @punctuation.special)
 
-[
-  "."
-  "::"
-  ","
-  ";"
-  (empty_statement)
-  (command_argument_sep)
-] @punctuation.delimiter
+(sub_expression
+  [
+    "$("
+    ")"
+  ] @punctuation.special)
 
-; Keywords
-;---------
-[
-  "if"
-  "elseif"
-  "else"
-  "switch"
-] @keyword.conditional
-
-[
-  "foreach"
-  "for"
-  "while"
-  "do"
-  "until"
-  "in"
-  "break"
-  "continue"
-] @keyword.repeat
-
-[
-  "function"
-  "filter"
-  "workflow"
-  "exit"
-  "trap"
-  "param"
-  "inlinescript"
-] @keyword.function
-
-"return" @keyword.return
-
-[
-  "data"
-  (class_attribute)
-] @keyword.modifier
-
-[
-  "throw"
-  "try"
-  "catch"
-  "finally"
-] @keyword.exception
-
-[
-  "parallel"
-  "sequence"
-] @keyword.coroutine
-
-[
-  "param"
-  "dynamicparam"
-  "begin"
-  "process"
-  "end"
-] @keyword
-
-; Operators
-;----------
-[
-  "-and"
-  "-or"
-  "-xor"
-  "-band"
-  "-bor"
-  "-bxor"
-  "+"
-  "-"
-  "/"
-  "\\"
-  "%"
-  "*"
-  ".."
-  "-not"
-  "-bnot"
-  "!"
-  "="
-  "|"
-  (pre_increment_expression)
-  (pre_decrement_expression)
-  (post_increment_expression)
-  (post_decrement_expression)
-  (comparison_operator)
-  (assignement_operator)
-] @operator
-
-; Generic types
-;--------------
-(string_literal) @string
-
-(integer_literal) @number
-
-(real_literal) @number.float
-
-(variable) @variable
-
-((variable) @variable.builtin
-  (#any-of? @variable.builtin
-    "$$" "$?" "$^" "$_" "$args" "$ConsoleFileName" "$EnabledExperimentalFeatures" "$Error" "$Event"
-    "$EventArgs" "$EventSubscriber" "$ExecutionContext" "$false" "$foreach" "$HOME" "$Host" "$input"
-    "$IsCoreCLR" "$IsLinux" "$IsMacOS" "$IsWindows" "$LASTEXITCODE" "$Matches" "$MyInvocation"
-    "$NestedPromptLevel" "$null" "$PID" "$PROFILE" "$PSBoundParameters" "$PSCmdlet" "$PSCommandPath"
-    "$PSCulture" "$PSDebugContext" "$PSEdition" "$PSHOME" "$PSItem" "$PSScriptRoot" "$PSSenderInfo"
-    "$PSUICulture" "$PSVersionTable" "$PWD" "$Sender" "ShellId" "$StackTrace" "$switch" "$this"
-    "$true"))
-
-((variable) @variable.builtin
-  (#lua-match? @variable.builtin "^$env:"))
-
-(data_name
-  (simple_name) @constant)
-
-(comment) @comment @spell
-
-((program
+(simple_variable
   .
-  (comment) @keyword.directive)
-  (#lua-match? @keyword.directive "^#!/"))
+  "$" @punctuation.special)
 
-; Booleans
-;---------
-([
-  (generic_token)
-  (command_name)
-  (variable)
-  (command)
-] @boolean
-  (#any-of? @boolean "True" "False" "$true" "$false"))
+(splatted_variable
+  .
+  "@" @punctuation.special)
 
-; switch -regex
-;--------------
-(switch_statement
-  (switch_parameters
-    (switch_parameter) @_parameter)
-  (switch_body
-    (switch_clauses
-      (switch_clause
-        (switch_clause_condition
-          (string_literal) @string.regexp))))
-  (#eq? @_parameter "-regex")
-  (#offset! @string.regexp 0 1 0 -1))
+(braced_variable
+  .
+  "${" @punctuation.special
+  "}" @punctuation.special)
 
-; Multiline strings
-;------------------
-([
-  (verbatim_here_string_characters)
-  (expandable_here_string_literal)
-] @markup.raw.block
-  (#offset! @markup.raw.block 0 2 0 -2))
+(parameter
+  (simple_variable
+    name: (variable_name) @variable.parameter))
 
-; Type references and definitions
-;--------------------------------
-(type_spec
-  (type_name) @type)
-
-(class_statement
-  (simple_name) @type)
-
-(type_spec
-  (type_name) @type.builtin
-  (#any-of? @type.builtin
-    "bool" "Boolean" "System.Boolean" "char" "Char" "System.Char" "string" "String" "System.String"
-    "int" "Int32" "System.Int32" "long" "Int64" "System.Int64" "byte" "Byte" "System.Byte" "float"
-    "Single" "System.Single" "double" "Double" "System.Double" "decimal" "Decimal" "System.Decimal"
-    "array" "Array" "System.Array" "regex" "Regex" "System.Text.RegularExpressions.Regex" "ref"
-    "Management.Automation.PSReference" "System.Management.Automation.PSReference" "scriptblock"
-    "Management.Automation.ScriptBlock" "System.Management.Automation.ScriptBlock" "datetime"
-    "DateTime" "System.DateTime" "enum" "Enum" "System.Enum" "IO.DirectoryInfo"
-    "System.IO.DirectoryInfo" "IO.FileAttributes" "System.IO.FileAttributes" "IO.FileInfo"
-    "System.IO.FileInfo" "IO.Path" "System.IO.Path" "Text.RegularExpressions.RegexOptions"
-    "System.Text.RegularExpressions.RegexOptions" "Math" "System.Math" "PSObject" "System.PSObject"
-    "Object" "System.Object" "ValueType" "System.ValueType" "Hashtable"
-    "System.Collections.Hashtable" "Collections.Stack" "System.Collections.Generic.Stack"
-    "Collections.Dictionary" "System.Collections.Dictionary" "Collections.DictionaryEntry"
-    "System.Collections.DictionaryEntry" "Collections.ArrayList" "System.Collections.ArrayList"
-    "Management.Automation.SwitchParameter" "System.Management.Automation.SwitchParameter"
-    "Management.Automation.ActionPreference" "System.Management.Automation.ActionPreference"
-    "Management.Automation.ConfirmImpact" "System.Management.Automation.ConfirmImpact"
-    "Management.Automation.CommandInfo" "System.Management.Automation.CommandInfo"
-    "Management.Automation.ProviderInfo" "System.Management.Automation.ProviderInfo"
-    "Management.Automation.PSDriveInfo" "System.Management.Automation.PSDriveInfo"
-    "Management.Automation.PSVariable" "System.Management.Automation.PSVariable"
-    "Management.Automation.AliasInfo" "System.Management.Automation.AliasInfo"
-    "Management.Automation.PathInfo" "System.Management.Automation.PathInfo"
-    "Management.Automation.PathInfoStack" "System.Management.Automation.PathInfoStack"
-    "Management.Automation.ApplicationInfo" "System.Management.Automation.ApplicationInfo"
-    "Management.Automation.CmdletInfo" "System.Management.Automation.CmdletInfo"
-    "Management.Automation.ExternalScriptInfo" "System.Management.Automation.ExternalScriptInfo"
-    "Management.Automation.FunctionInfo" "System.Management.Automation.FunctionInfo"
-    "Management.Automation.CommandTypes" "System.Management.CommandTypes"
-    "Management.Automation.ScopedItemOptions" "System.Management.Automation.ScopedItemOptions"
-    "Management.Automation.PSTypeName" "System.Management.Automation.PSTypeName"
-    "Management.Automation.ParameterMetadata" "System.Management.Automation.ParameterMetadata"
-    "Management.Automation.CommandParameterSetInfo"
-    "System.Management.Automation.CommandParameterSetInfo"
-    "Management.Automation.SessionStateEntryVisibility"
-    "System.Management.Automation.SessionStateEntryVisibility" "Management.Automation.FilterInfo"
-    "System.Management.Automation.FilterInfo" "Management.Automation.ModuleType"
-    "System.Management.Automation.ModuleType" "Management.Automation.PSModuleInfo"
-    "System.Management.Automation.PSModuleInfo" "Management.Automation.PSCustomObject"
-    "System.Management.Automation.PSCustomObject" "Management.Automation.PSScriptCmdlet"
-    "System.Management.Automation.PSScriptCmdlet" "Management.Automation.ErrorRecord"
-    "System.Management.Automation.ErrorRecord" "Management.Automation.PSCredential"
-    "System.Management.Automation.PSCredential" "Management.Automation.PSMethod"
-    "System.Management.Automation.PSMethod"))
-
-; Function definitions
-;---------------------
-(function_statement
-  (function_name) @function)
-
-; Classes, fields and methods definitions
-;----------------------------------------
-(class_property_definition
-  (variable) @variable.member)
-
-(class_method_definition
-  (simple_name) @function.method)
-
-(class_statement
-  (simple_name) @_class_name
-  (class_method_definition
-    (simple_name) @constructor)
-  (#eq? @constructor @_class_name))
-
-(key_expression) @property
-
-; Functions, methods calls and properties access
-;--------------------------
-(command_invokation_operator) @operator
-
-(invokation_expression
-  (member_name) @function.call)
-
-(invokation_expression
-  (member_name) @constructor
-  (#eq? @constructor "new"))
-
-(member_access
-  (member_name
-    [
-      (simple_name)
-      (variable)
-    ] @variable.member))
-
-; Commands execution
-;-------------------
-(command
-  command_name: (command_name) @function.call)
+(parameter
+  (braced_variable
+    name: (variable_name) @variable.parameter))
 
 (command
-  command_name: (command_name) @function.builtin
-  (#any-of? @function.builtin
-    ; Locations & Paths
-    "cd" "cd.." "cd\\" "cd~" "help" "Get-Location" "Pop-Location" "Push-Location" "Set-Location"
-    "Convert-Path" "Join-Path" "Resolve-Path" "Split-Path" "Test-Path"
-    ; Files & Directories
-    "Clear-Item" "Clear-ItemProperty" "Copy-Item" "Copy-ItemProperty" "Get-Item" "Get-ItemProperty"
-    "Get-ItemPropertyValue" "Invoke-Item" "Move-Item" "Move-ItemProperty" "New-Item"
-    "New-ItemProperty" "Remove-Item" "Remove-ItemProperty" "Rename-Item" "Rename-ItemProperty"
-    "Set-Item" "Set-ItemProperty"
-    ; Aliases
-    "New-Alias" "Get-Alias" "Set-Alias" "Remove-Alias" "Import-Alias" "Export-Alias"
-    ; Host (prompt)
-    "prompt" "cls" "echo" "Clear-Host" "Get-Host" "Out-Host" "Read-Host" "Write-Host" "Out-String"
-    ; Expressions
-    "Invoke-Expression"
-    ; Objects
-    "Compare-Object" "ForEach-Object" "Group-Object" "Measure-Object" "New-Object" "Select-Object"
-    "Sort-Object" "Tee-Object" "Where-Object"
-    ; Modules
-    "Export-ModuleMember" "Find-Module" "Get-Module" "Import-Module" "Install-Module" "New-Module"
-    "New-ModuleManifest" "Publish-Module" "Remove-Module" "Save-Module" "Test-ModuleManifest"
-    "Uninstall-Module" "Update-Module" "Update-ModuleManifest"))
+  argument: (generic_token) @variable)
 
-; Parameters and call arguments
-;------------------------------
-(command_elements
-  (generic_token) @variable.parameter)
+(command
+  argument: (concatenation
+    (generic_token) @variable))
 
-(switch_parameter) @variable.parameter.builtin
+(class_declaration
+  name: (identifier) @type)
 
-(command_parameter) @variable.parameter.builtin
+(enum_declaration
+  name: (identifier) @type)
 
-(script_parameter
-  (variable) @variable.parameter)
+(escaped_character) @string.escape
 
-(class_method_parameter
-  (variable) @variable.parameter)
+[
+  "-SupportedCommand"
+  ;
+  "-File"
+  "-Regex"
+  "-Exact"
+  "-CaseSensitive"
+] @variable.parameter.builtin
 
-; Document encoding
-;------------------
-((program
-  .
-  (comment) @keyword.directive @nospell)
-  (#lua-match? @keyword.directive "Encoding$"))
+((simple_variable
+  name: (variable_name) @variable.builtin)
+  (#vim-match? @variable.builtin
+    "\\c^(\\?|\\$|\\^|_|args|ConsoleFileName|EnabledExperimentalFeatures|Error|Event|EventArgs|EventSubscriber|ExecutionContext|foreach|HOME|Host|input|IsCoreCLR|IsLinux|IsMacOS|IsWindows|LASTEXITCODE|Matches|MyInvocation|NestedPromptLevel|null|PID|PROFILE|PSBoundParameters|PSCmdlet|PSCommandPath|PSCulture|PSDebugContext|PSEdition|PSHOME|PSItem|PSScriptRoot|PSSenderInfo|PSUICulture|PSVersionTable|PWD|Sender|ShellId|StackTrace|switch|this)$"))
+
+((braced_variable
+  name: (variable_name) @variable.builtin)
+  (#vim-match? @variable.builtin
+    "\\c^(\\?|\\$|\\^|_|args|ConsoleFileName|EnabledExperimentalFeatures|Error|Event|EventArgs|EventSubscriber|ExecutionContext|foreach|HOME|Host|input|IsCoreCLR|IsLinux|IsMacOS|IsWindows|LASTEXITCODE|Matches|MyInvocation|NestedPromptLevel|null|PID|PROFILE|PSBoundParameters|PSCmdlet|PSCommandPath|PSCulture|PSDebugContext|PSEdition|PSHOME|PSItem|PSScriptRoot|PSSenderInfo|PSUICulture|PSVersionTable|PWD|Sender|ShellId|StackTrace|switch|this)$"))
+
+((splatted_variable
+  name: (variable_name) @variable.builtin)
+  (#vim-match? @variable.builtin
+    "\\c^(\\?|\\$|\\^|_|args|ConsoleFileName|EnabledExperimentalFeatures|Error|Event|EventArgs|EventSubscriber|ExecutionContext|foreach|HOME|Host|input|IsCoreCLR|IsLinux|IsMacOS|IsWindows|LASTEXITCODE|Matches|MyInvocation|NestedPromptLevel|null|PID|PROFILE|PSBoundParameters|PSCmdlet|PSCommandPath|PSCulture|PSDebugContext|PSEdition|PSHOME|PSItem|PSScriptRoot|PSSenderInfo|PSUICulture|PSVersionTable|PWD|Sender|ShellId|StackTrace|switch|this)$"))
+
+(simple_variable
+  name: (variable_name) @boolean
+  (#vim-match? @boolean "\\c^(true|false)$"))
+
+(braced_variable
+  name: (variable_name) @boolean
+  (#vim-match? @boolean "\\c^(true|false)$"))
+
+(splatted_variable
+  name: (variable_name) @boolean
+  (#vim-match? @boolean "\\c^(true|false)$"))
